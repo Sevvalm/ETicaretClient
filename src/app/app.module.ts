@@ -7,21 +7,30 @@ import { AdminModule } from './admin/admin.module';
 import { UiModule } from './ui/ui.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { ToastrModule } from 'ngx-toastr';
+import { NgxSpinnerModule } from 'ngx-spinner';
+import { BaseComponent } from './base/base.component';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    
   ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     AppRoutingModule,
     AdminModule,
-    UiModule
+    UiModule,
+    ToastrModule.forRoot(),
+    NgxSpinnerModule,
+    HttpClientModule
   ],
-  providers: [
-    provideClientHydration(),
-    provideAnimationsAsync()
+  providers: [{
+    'provide': "baseUrl", useValue:"https://localhost:7139/api",multi:true}
+  //  provideClientHydration(),
+  //provideAnimationsAsync()
   ],
   bootstrap: [AppComponent]
 })

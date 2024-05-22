@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AlertifyService, MessageType, Position } from '../../services/admin/alertify.service';
+import { AlertifyOptions, AlertifyService, MessageType, Position } from '../../services/admin/alertify.service';
 import { delay } from 'rxjs';
 
 @Component({
@@ -11,6 +11,14 @@ export class LayoutComponent {
 
   constructor(private Alertify:AlertifyService){}
   ngOnInit(): void {
-    this.Alertify.message("Merhaba",MessageType.Success, Position.bottomCenter,5,true)
+    
+    const options: AlertifyOptions =  {
+      messageType: MessageType.Success,
+      position: Position.BottomCenter,
+      delay: 5,
+     dismissOthers : true
+    }
+
+     this.Alertify.message("Merhaba",options);
   }
 }
