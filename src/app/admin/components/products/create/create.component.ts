@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ProductService } from '../../../../services/common/models/product.service';
 import { Create_Product } from '../../../../contracts/create_product';
 import { parse } from 'path';
 import { NgxSpinner, NgxSpinnerService } from 'ngx-spinner';
 import { BaseComponent, SpinnerType } from '../../../../base/base.component';
 import { AlertifyService, MessageType, Position } from '../../../../services/admin/alertify.service';
+import { List_Product } from '../../../../contracts/list-product';
 @Component({
   selector: 'app-create',
   templateUrl: './create.component.html',
@@ -15,9 +16,11 @@ export class CreateComponent extends BaseComponent implements OnInit{
 constructor(spinner:NgxSpinnerService, private productService: ProductService, private alertify: AlertifyService){
   super(spinner);
 }
-
 ngOnInit(): void {
 }
+
+@Output() createdProduct : EventEmitter<Create_Product> = new EventEmitter();
+//selecterla bunu refarans eden product componentte prod.comp'un html'inde yakalanması gerek
 
 create(name:HTMLInputElement, stock:HTMLInputElement, price:HTMLInputElement){
   this.showSpinner(SpinnerType.BallAtom);
@@ -33,7 +36,8 @@ create(name:HTMLInputElement, stock:HTMLInputElement, price:HTMLInputElement){
       messageType: MessageType.Success,
       position: Position.TopRight,
       delay: 0
-    });   
+    });
+    this.createdProduct.emit(createProduct);
   },errorMessage =>{
      this.alertify.message(errorMessage,
       {
