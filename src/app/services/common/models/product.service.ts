@@ -3,7 +3,7 @@ import { HttpClientService } from '../http-client.service';
 import { Create_Product } from '../../../contracts/create_product';
 import { HttpErrorResponse } from '@angular/common/http';
 import { List_Product } from '../../../contracts/list-product';
-import { firstValueFrom } from 'rxjs';
+import { Observable, firstValueFrom } from 'rxjs';
 import { AlertifyService } from '../../admin/alertify.service';
 
 
@@ -60,4 +60,13 @@ export class ProductService {
       }); 
     return await promiseData;
   }
+
+async delete(id){
+const deleteObservable:Observable<any> =this.httpClientService.delete<any>({
+  controller:"products",
+},id)
+
+await firstValueFrom(deleteObservable);
+}
+
 }

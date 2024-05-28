@@ -17,7 +17,7 @@ import { MatPaginator } from '@angular/material/paginator';
       private alertifyService: AlertifyService) {
       super(spinner)
     }
-    displayedColumns: string[] = ['name', 'stock', 'price', 'createdDate', 'updatedDate'];
+    displayedColumns: string[] = ['name', 'stock', 'price', 'createdDate', 'updatedDate','edit','delete'];
     dataSource: MatTableDataSource<List_Product> = null;
     @ViewChild(MatPaginator) paginator: MatPaginator;
     
@@ -42,4 +42,7 @@ async pagedChanged(){
   async ngOnInit() {
     await this.getProducts()
   }
+//   delete(id){
+// alert(id)
+//   }
 }
