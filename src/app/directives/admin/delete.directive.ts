@@ -4,6 +4,7 @@ import { DeleteDialogComponent, DeleteState } from '../../dialogs/delete-dialog/
 import { HttpClientService } from '../../services/common/http-client.service';
 import { AlertifyService, MessageType, Position } from '../../services/admin/alertify.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { DialogService } from '../../services/common/dialog.service';
 
 
 declare var $:any
@@ -22,7 +23,8 @@ export class DeleteDirective {
     private _renderer:Renderer2,
     private httpClientService: HttpClientService,
     public dialog: MatDialog,
-    private alertifyService: AlertifyService) 
+    private alertifyService: AlertifyService,
+  private dialogService: DialogService) 
     {
       const img = _renderer.createElement("img");
       img.setAttribute("src","../../../../../assets/delete.png");
@@ -38,45 +40,37 @@ export class DeleteDirective {
 
 @HostListener("click")  
      async onclick(){
-       this.openDialog(async()=>{
-        const td: HTMLTableCellElement=this.element.nativeElement;
-        this.httpClientService.delete({
-          controller:this.controller
-        },this.id).subscribe(data=>{
-          $(td.parentElement).animate({
-            opacity:0,
-            left:"+=50",
-            height:"toogle"
-           }, 700, () => {
-            this.callback.emit();
-            this.alertifyService.message("Ürün başarıyla silinmiştir.",{
+
+      this.dialogService.openDialog({
+        componentType:DeleteDialogComponent,
+        data:{ state:DeleteState.yes},
+        afterClosed: async()=>{
+          const td: HTMLTableCellElement=this.element.nativeElement;
+          this.httpClientService.delete({
+            controller:this.controller
+          },this.id).subscribe(data=>{
+            $(td.parentElement).animate({
+              opacity:0,
+              left:"+=50",
+              height:"toogle"
+             }, 700, () => {
+              this.callback.emit();
+              this.alertifyService.message("Ürün başarıyla silinmiştir.",{
+                dismissOthers:true,
+                position:Position.TopRight,
+                messageType:MessageType.Success,
+                delay:0
+              })
+            });
+          },(error:HttpErrorResponse)=>{
+            this.alertifyService.message("Ürün silinirken bir hata oluştu.",{
               dismissOthers:true,
               position:Position.TopRight,
-              messageType:MessageType.Success,
+              messageType:MessageType.Error,
               delay:0
             })
           });
-        },(error:HttpErrorResponse)=>{
-          this.alertifyService.message("Ürün silinirken bir hata oluştu.",{
-            dismissOthers:true,
-            position:Position.TopRight,
-            messageType:MessageType.Error,
-            delay:0
-          })
-        });
-      });
-         
-     }
-
-     openDialog(afterClosed:any): void {
-      const dialogRef = this.dialog.open(DeleteDialogComponent, {
-        width:'250px',
-        data: DeleteState.yes,
-      });
-  
-      dialogRef.afterClosed().subscribe(result => {
-        if(result==DeleteState.yes)
-            afterClosed();
-      });
+        }
+      })
     }
-}
+  }
