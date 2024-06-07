@@ -5,7 +5,7 @@ import { AlertifyService, MessageType, Position } from '../../admin/alertify.ser
 import { CustomToastrService, ToastrMessageType, ToastrPosition } from '../../ui/custom-toastr.service';
 import { HttpHeaders } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
-import { FileUploadDialogState, FileUploadDialogsComponent } from '../../../dialogs/file-upload-dialogs/file-upload-dialogs.component';
+import { FileUploadDialogState, FileUploadDialogsComponent } from '../../../dialogs/file-upload-dialog/file-upload-dialogs.component';
 import { DialogService } from '../dialog.service';
 
 @Component({

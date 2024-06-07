@@ -22,13 +22,7 @@ ngOnInit(): void {
 
 @Output() createdProduct : EventEmitter<Create_Product> = new EventEmitter();
 //selecterla bunu refarans eden product componentte prod.comp'un html'inde yakalanması gerek
-@Output() fileUploadOptions : Partial<FileUploadOptions> = {
-  action: "upload",
-  controller: "products",
-  explanation: "Resimleri sürükleyin veya seçin",
-  isAdminPage: true,
-  accept: ".png , .jpg , .jpeg "
-}
+
 
 create(name:HTMLInputElement, stock:HTMLInputElement, price:HTMLInputElement){
   this.showSpinner(SpinnerType.BallAtom);

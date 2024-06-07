@@ -5,6 +5,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { List_Product } from '../../../contracts/list-product';
 import { Observable, firstValueFrom } from 'rxjs';
 import { AlertifyService } from '../../admin/alertify.service';
+import { ListProductImages } from '../../../contracts/list-product-images';
 
 
 @Injectable({
@@ -68,5 +69,26 @@ const deleteObservable:Observable<any> =this.httpClientService.delete<any>({
 
 await firstValueFrom(deleteObservable);
 }
+// ListProductImages
 
+async readImages(id: string, successCallBack?: () => void): Promise<ListProductImages[]> {
+  const getObservable: Observable<ListProductImages[]> = this.httpClientService.get<ListProductImages[]>({
+    action: "getproductimages",
+    controller: "products"
+  }, id);
+
+  const images: ListProductImages[] = await firstValueFrom(getObservable);
+  successCallBack();
+  return images;
+}
+
+async deleteImage(id: string, imageId: string, successCallBack?: () => void) {
+  const deleteObservable = this.httpClientService.delete({
+    action: "DeleteProductImages",
+    controller: "products",
+    queryString: `imageId=${imageId}`
+  }, id)
+  await firstValueFrom(deleteObservable);
+  successCallBack();
+}
 }

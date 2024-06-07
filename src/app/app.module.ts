@@ -12,7 +12,7 @@ import { NgxSpinnerModule } from 'ngx-spinner';
 import { BaseComponent } from './base/base.component';
 import { HttpClientModule } from '@angular/common/http';
 import { FileUploadComponent } from './services/common/file-upload/file-upload.component';
-import { FileUploadDialogsComponent } from './dialogs/file-upload-dialogs/file-upload-dialogs.component';
+import { FileUploadDialogsComponent } from './dialogs/file-upload-dialog/file-upload-dialogs.component';
 
 
 @NgModule({

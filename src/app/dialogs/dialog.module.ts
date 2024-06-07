@@ -1,20 +1,26 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DeleteDialogComponent } from './delete-dialog/delete-dialog.component';
-import { FileUploadDialogsComponent } from './file-upload-dialogs/file-upload-dialogs.component';
+import { FileUploadDialogsComponent } from './file-upload-dialog/file-upload-dialogs.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
+import { SelectProductImageDialogComponent } from './select-product-image-dialogs/select-product-image-dialogs.component';
+import { FileUploadModule } from '../services/common/file-upload/file-upload.module';
+import {MatCardModule} from '@angular/material/card';
 
 
 @NgModule({
   declarations: [
     DeleteDialogComponent,
-    FileUploadDialogsComponent
+    SelectProductImageDialogComponent,
+
   ],
   imports: [
     CommonModule,
     MatDialogModule,
-    MatButtonModule
+    MatButtonModule,
+    FileUploadModule,
+    MatCardModule
   ]
 })
 export class DialogModule { }
