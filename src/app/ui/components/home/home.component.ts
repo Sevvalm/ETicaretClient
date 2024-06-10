@@ -10,6 +10,6 @@ import { NgxSpinnerService } from 'ngx-spinner';
 export class HomeComponent extends BaseComponent {
   constructor(spinner: NgxSpinnerService){
     super(spinner);
-   this.showSpinner(SpinnerType.BallAtom)
+   //this.showSpinner(SpinnerType.BallAtom)
 }
 }

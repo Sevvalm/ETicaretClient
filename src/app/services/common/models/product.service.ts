@@ -65,6 +65,7 @@ export class ProductService {
 async delete(id){
 const deleteObservable:Observable<any> =this.httpClientService.delete<any>({
   controller:"products",
+  action : "DeleteProduct"
 },id)
 
 await firstValueFrom(deleteObservable);

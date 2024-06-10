@@ -34,7 +34,6 @@ constructor(dialogRef: MatDialogRef<SelectProductImageDialogComponent>,
   queryString : `id=${this.data}`
 };
 images: ListProductImages[];
-
   async ngOnInit() {
     this.spinner.show(SpinnerType.BallAtom);
     this.images = await this.productService.readImages(this.data as string, () => this.spinner.hide(SpinnerType.BallAtom));
@@ -55,10 +54,6 @@ images: ListProductImages[];
       }
     });
   }
-
-async getImages(){
-  this.images = await this.productService.readImages(this.data as string)
-}
 }
 export enum SelectProductImageState {
   Close
