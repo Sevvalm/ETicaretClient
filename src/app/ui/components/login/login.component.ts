@@ -17,8 +17,8 @@ export class LoginComponent extends BaseComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  async login(usernameOrEmail: string, password: string) {
+  async login(UsernameOrEmail: string, Password: string) {
     this.showSpinner(SpinnerType.BallAtom);
-    await this.userService.login(usernameOrEmail, password, () => this.hideSpinner(SpinnerType.BallAtom));
+    await this.userService.login(UsernameOrEmail, Password, () => this.hideSpinner(SpinnerType.BallAtom));
   }
 }
