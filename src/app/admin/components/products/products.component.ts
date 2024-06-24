@@ -15,7 +15,7 @@ import { ListComponent } from './list/list.component';
 export class ProductsComponent extends BaseComponent{
 constructor(spinner:NgxSpinnerService, private httpClientService:HttpClientService){
 super(spinner);
-this.showSpinner(SpinnerType.BallAtom)
+//this.showSpinner(SpinnerType.BallAtom)
 }
 @ViewChild(ListComponent) listComponents:ListComponent
 createdProduct(createdproduct: Create_Product){

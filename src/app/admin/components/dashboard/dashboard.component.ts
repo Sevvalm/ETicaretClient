@@ -12,7 +12,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
 
 constructor(spinner:NgxSpinnerService){
   super(spinner);
-  this.showSpinner(SpinnerType.Pacman)
+  //this.showSpinner(SpinnerType.Pacman)
 }
 
 ngOnInit(): void {

@@ -12,7 +12,7 @@ export class OrdersComponent extends BaseComponent {
  constructor( spinner: NgxSpinnerService){
  super(spinner);
 
- this.showSpinner(SpinnerType.BallAtom)
+ //this.showSpinner(SpinnerType.BallAtom)
  }
 }
 
