@@ -11,11 +11,15 @@ import { ToastrModule } from 'ngx-toastr';
 import { HttpClientModule } from '@angular/common/http';
 import { JwtModule } from '@auth0/angular-jwt';
 import { NgxSpinnerModule } from 'ngx-spinner';
+import { GoogleLoginProvider, GoogleSigninButtonModule, SocialAuthServiceConfig } from '@abacritt/angularx-social-login';
+import { LoginComponent } from './ui/components/login/login.component';
+import { LoginModule } from './ui/components/login/login.module';
 
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    LoginComponent
   ],
   imports: [
     BrowserModule,
@@ -25,6 +29,7 @@ import { NgxSpinnerModule } from 'ngx-spinner';
     UiModule,
     ToastrModule.forRoot(),
     NgxSpinnerModule,
+    GoogleSigninButtonModule,
     HttpClientModule,
     JwtModule.forRoot({
       config: {
@@ -34,10 +39,23 @@ import { NgxSpinnerModule } from 'ngx-spinner';
     })
   ],
   providers: [{
-    'provide': "baseUrl", useValue:"https://localhost:7139/api",multi:true}
+    'provide': "baseUrl", useValue:"https://localhost:7139/api",multi:true},
+    {
+      provide: "SocialAuthServiceConfig",
+      useValue: {
+        autoLogin: false,
+        providers: [
+          {
+            id: GoogleLoginProvider.PROVIDER_ID,
+            provider: new GoogleLoginProvider("427966830025-vlvi2r7lp3h8jbbka0udo1g5etc37tim.apps.googleusercontent.com")
+          }
+        ],
+        onError: err => console.log(err)
+      } as SocialAuthServiceConfig
+    }
   //  provideClientHydration(),
   //provideAnimationsAsync()
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent] 
 })
 export class AppModule { }
