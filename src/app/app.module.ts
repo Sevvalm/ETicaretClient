@@ -11,7 +11,7 @@ import { ToastrModule } from 'ngx-toastr';
 import { HttpClientModule } from '@angular/common/http';
 import { JwtModule } from '@auth0/angular-jwt';
 import { NgxSpinnerModule } from 'ngx-spinner';
-import { GoogleLoginProvider, GoogleSigninButtonModule, SocialAuthServiceConfig } from '@abacritt/angularx-social-login';
+import { FacebookLoginProvider, GoogleLoginProvider, GoogleSigninButtonModule, SocialAuthServiceConfig } from '@abacritt/angularx-social-login';
 import { LoginComponent } from './ui/components/login/login.component';
 import { LoginModule } from './ui/components/login/login.module';
 
@@ -48,7 +48,11 @@ import { LoginModule } from './ui/components/login/login.module';
           {
             id: GoogleLoginProvider.PROVIDER_ID,
             provider: new GoogleLoginProvider("427966830025-vlvi2r7lp3h8jbbka0udo1g5etc37tim.apps.googleusercontent.com")
-          }
+          }//,
+          // {
+          //   id: FacebookLoginProvider.PROVIDER_ID,
+          //   provider: new FacebookLoginProvider("id")
+          // }
         ],
         onError: err => console.log(err)
       } as SocialAuthServiceConfig
