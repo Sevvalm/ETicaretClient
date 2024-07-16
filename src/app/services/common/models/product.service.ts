@@ -38,29 +38,34 @@ export class ProductService {
     });
   }
 
-  async read(page: number = 0, size: number = 5,successCallBack?: () => void, errorCallBack?: 
-  (errorMessage: string) => void) {
-    const promiseData: Promise<{totalCount:number, products:List_Product[]}> = this.httpClientService.
-    get<{totalCount:number, products:List_Product[]}>({
-      controller: "products",
-      action:"getall",
-      queryString: `page=${page}&size=${size}`
-    }).toPromise()
-      .then(d => {
-        if (d) 
-        {successCallBack?.();
-          return d;
-        } 
-        else 
-        {
-          throw new Error("Data is undefined");
-        }
-      })
-      .catch((errorResponse: HttpErrorResponse) => {errorCallBack?.(errorResponse.message);
-        throw errorResponse;
-      }); 
-    return await promiseData;
+  
+// Data is undefined at alertify hata düzeltmesi 
+  async read(page: number = 0, size: number = 5, successCallBack?: () => void, errorCallBack?: (errorMessage: string) => void) {
+    try {
+      const promiseData: { totalProductCount: number, products: List_Product[] } = await firstValueFrom(
+        this.httpClientService.get<{ totalProductCount: number, products: List_Product[] }>({
+          controller: "products",
+          action: "getall",
+          queryString: `page=${page}&size=${size}`
+        })
+      );
+      
+      if (promiseData) {
+        successCallBack?.();
+        return promiseData;
+      } else {
+        throw new Error("Data is undefined");
+      }
+    } catch (errorResponse) {
+      if (errorResponse instanceof HttpErrorResponse) {
+        errorCallBack?.(errorResponse.message);
+      } else {
+        errorCallBack?.(errorResponse.toString());
+      }
+      throw errorResponse;
+    }
   }
+  
 
 async delete(id){
 const deleteObservable:Observable<any> =this.httpClientService.delete<any>({

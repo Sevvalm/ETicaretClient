@@ -26,7 +26,7 @@ import { SelectProductImageDialogComponent } from '../../../../dialogs/select-pr
     
   async getProducts(){
   //this.showSpinner(SpinnerType.BallAtom)
-  const allProducts: {totalCount:number, products:List_Product[]} =await this.productService.read(
+  const allProducts: {totalProductCount:number, products:List_Product[]} =await this.productService.read(
     this.paginator ? this.paginator.pageIndex:0
     ,this.paginator ? this.paginator.pageSize:5,
     ()=>this.hideSpinner(SpinnerType.BallAtom),
@@ -37,7 +37,7 @@ import { SelectProductImageDialogComponent } from '../../../../dialogs/select-pr
       delay:0
     }));
     this.dataSource= new MatTableDataSource<List_Product>(allProducts.products);
-    this.paginator.length= allProducts.totalCount;
+    this.paginator.length= allProducts.totalProductCount;
 }
 async pagedChanged(){
   await this.getProducts()

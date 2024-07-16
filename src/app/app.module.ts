@@ -8,13 +8,22 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { ToastrModule } from 'ngx-toastr';
 
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
 import { JwtModule } from '@auth0/angular-jwt';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { FacebookLoginProvider, GoogleLoginProvider, GoogleSigninButtonModule, SocialAuthServiceConfig } from '@abacritt/angularx-social-login';
 import { LoginComponent } from './ui/components/login/login.component';
 import { LoginModule } from './ui/components/login/login.module';
 import { HttpErrorHandlerInterceptorService } from './services/common/http-error-handler-interceptor.service';
+
+// tokenGetter fonksiyonunu tanımla
+//localStorage is not defined at JwtInterceptor.tokenGetter hata düzeltmesi
+export function tokenGetter() {
+  if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+    return localStorage.getItem("accessToken");
+  }
+  return null;
+}
 
 
 @NgModule({
@@ -34,12 +43,14 @@ import { HttpErrorHandlerInterceptorService } from './services/common/http-error
     HttpClientModule,
     JwtModule.forRoot({
       config: {
-        tokenGetter:() => localStorage.getItem("accessToken"),
+        tokenGetter: tokenGetter, // tokenGetter fonksiyonunu kullan
         allowedDomains: ["localhost:7139"]
       }
     })
   ],
-  providers: [{
+  providers: [
+    provideHttpClient(withFetch()), //hata düzeltmesi
+    {
     'provide': "baseUrl", useValue:"https://localhost:7139/api",multi:true},
     {
       provide: "SocialAuthServiceConfig",
