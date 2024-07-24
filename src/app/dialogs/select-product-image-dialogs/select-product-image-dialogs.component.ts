@@ -8,6 +8,7 @@ import { NgxSpinner, NgxSpinnerService } from 'ngx-spinner';
 import { SpinnerType } from '../../base/base.component';
 import { DeleteDialogComponent, DeleteState } from '../delete-dialog/delete-dialog.component';
 import { DialogService } from '../../services/common/dialog.service';
+import { CustomToastrService, ToastrMessageType, ToastrPosition } from '../../services/ui/custom-toastr.service';
 
 declare var $:any
 
@@ -21,7 +22,8 @@ constructor(dialogRef: MatDialogRef<SelectProductImageDialogComponent>,
   @Inject(MAT_DIALOG_DATA) public data: SelectProductImageState | string, 
   private productService : ProductService,
   private dialogService: DialogService,
-  private spinner : NgxSpinnerService){
+  private spinner : NgxSpinnerService,
+private customToastrService : CustomToastrService){
   super(dialogRef)
 }
   
@@ -54,7 +56,14 @@ images: ListProductImages[];
       }
     });
   }
+  showCase(imageId: string) {
+    this.spinner.show(SpinnerType.BallAtom);
+    this.productService.changeShowCaseImage(imageId, this.data as string, () => {
+      this.spinner.hide(SpinnerType.BallAtom);
+    });
+  }
 }
+
 export enum SelectProductImageState {
   Close
 }

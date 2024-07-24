@@ -6,6 +6,7 @@ import { List_Product } from '../../../contracts/list-product';
 import { Observable, firstValueFrom } from 'rxjs';
 import { AlertifyService } from '../../admin/alertify.service';
 import { ListProductImages } from '../../../contracts/list-product-images';
+import { HtmlParser } from '@angular/compiler';
 
 
 @Injectable({
@@ -66,7 +67,6 @@ export class ProductService {
     }
   }
   
-
 async delete(id){
 const deleteObservable:Observable<any> =this.httpClientService.delete<any>({
   controller:"products",
@@ -95,6 +95,16 @@ async deleteImage(id: string, imageId: string, successCallBack?: () => void) {
     queryString: `imageId=${imageId}`
   }, id)
   await firstValueFrom(deleteObservable);
+  successCallBack();
+}
+
+async changeShowCaseImage(imageId: string, productId: string, successCallBack?: () => void): Promise<void> {
+  const changeShowcaseImageObservable = this.httpClientService.get({
+    controller: "products",
+    action: "ChangeShowcaseImage",
+    queryString: `imageId=${imageId}&productId=${productId}`
+  });
+  await firstValueFrom(changeShowcaseImageObservable);
   successCallBack();
 }
 }
