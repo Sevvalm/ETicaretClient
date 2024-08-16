@@ -82,7 +82,7 @@ export class ListComponent extends BaseComponent implements OnInit {
     });
   }
 
-  async addToBasket(product: List_Product){
+  async addToBasket(product: List_Product){   
     this.showSpinner(SpinnerType.BallAtom);
     let _basketItem: Add_Basket_Item = new Add_Basket_Item();
     _basketItem.ProductId = product.id;
