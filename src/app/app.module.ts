@@ -15,6 +15,7 @@ import { FacebookLoginProvider, GoogleLoginProvider, GoogleSigninButtonModule, S
 import { LoginComponent } from './ui/components/login/login.component';
 import { LoginModule } from './ui/components/login/login.module';
 import { HttpErrorHandlerInterceptorService } from './services/common/http-error-handler-interceptor.service';
+import { DynamicLoadComponentDirective } from './directives/common/dynamic-load-component.directive';
 
 // tokenGetter fonksiyonunu tanımla
 //localStorage is not defined at JwtInterceptor.tokenGetter hata düzeltmesi
@@ -29,7 +30,8 @@ export function tokenGetter() {
 @NgModule({
   declarations: [
     AppComponent,
-    LoginComponent
+    LoginComponent,
+    DynamicLoadComponentDirective
   ],
   imports: [
     BrowserModule,
