@@ -1,10 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { BaseComponent, SpinnerType } from '../../../base/base.component';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { List_Basket_Item } from '../../../contracts/Basket/list-basket-item';
 import { BasketService } from '../../../services/common/basket.service';
 import { Update_Item_Quantity } from '../../../contracts/Basket/update-item-quantity';
-import { MatTableDataSource } from '@angular/material/table';
 
 declare var $:any;
 
@@ -15,7 +14,8 @@ declare var $:any;
 })
 export class BasketsComponent extends BaseComponent implements OnInit{
   constructor(spinner: NgxSpinnerService,
-    private basketService: BasketService){
+    private basketService: BasketService,
+  private cdr : ChangeDetectorRef){
          super(spinner);
   }
 basketItems: List_Basket_Item[];
@@ -23,6 +23,7 @@ async ngOnInit(): Promise<void> {
     this.showSpinner(SpinnerType.BallAtom);
     this.basketItems = await this.basketService.getBasketItem();  
     console.log(this.basketItems);
+    this.cdr.markForCheck();
     this.hideSpinner(SpinnerType.BallAtom);
    
   }

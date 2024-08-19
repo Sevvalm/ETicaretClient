@@ -18,7 +18,7 @@ export class DynamicComponentLoadingService {
         _component= (await import("../../ui/components/baskets/baskets.component")).BasketsComponent;
     }
     viewContainerRef.clear();
-   return viewContainerRef.createComponent(_component as Type<any>)  
+   return viewContainerRef.createComponent(_component)  
   }
 }
 
