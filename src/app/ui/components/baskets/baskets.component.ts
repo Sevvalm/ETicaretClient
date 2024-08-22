@@ -8,6 +8,9 @@ import { OrderService } from '../../../services/common/models/order.service';
 import { Create_Order } from '../../../contracts/Order/create-order';
 import { CustomToastrService, ToastrMessageType, ToastrPosition } from '../../../services/ui/custom-toastr.service';
 import { Router } from '@angular/router';
+import { DialogParameters, DialogService } from '../../../services/common/dialog.service';
+import { BasketItemDeleteState, BasketItemRemoveDialogComponent } from '../../../dialogs/basket-item-remove-dialog/basket-item-remove-dialog.component';
+import { ShoppingCompleteDataState, ShoppingCompleteDialogComponent } from '../../../dialogs/shopping-complete-dialog/shopping-complete-dialog.component';
 
 declare var $:any;
 
@@ -22,7 +25,8 @@ constructor(spinner: NgxSpinnerService,
   private cdr : ChangeDetectorRef,
   private orderService : OrderService,
   private toasterService : CustomToastrService,
-  private router : Router
+  private router : Router,
+  private dialogService : DialogService
   ){
 super(spinner);
   }
@@ -48,22 +52,40 @@ async ngOnInit(): Promise<void> {
   }
 
 async removeBasketItem(BasketItemId: string){
-  this.showSpinner(SpinnerType.BallAtom);
-  await this.basketService.deleteItem(BasketItemId);
-  $("."+ BasketItemId).fadeOut(500, ()=>this.hideSpinner(SpinnerType.BallAtom));
+  $("#BasketModal").modal("hide");
+  //ürün silinecegi zaman sepeti kapatıp ilgili dialog penceresini gostermesi için (#ilgili yapının ıd'si)
+
+  this.dialogService.openDialog({
+    componentType: BasketItemRemoveDialogComponent,
+    data: BasketItemDeleteState.yes,
+    afterClosed: async () => {
+      this.showSpinner(SpinnerType.BallAtom);
+      await this.basketService.deleteItem(BasketItemId);
+      var a = $("." + BasketItemId)
+      $("." + BasketItemId).fadeOut(500, () => this.hideSpinner(SpinnerType.BallAtom));
+      $("#basketModal").modal("show");
+    }
+  });
   }
 
   shoppingComplete(){
-this.showSpinner(SpinnerType.BallAtom);
-const order : Create_Order = new Create_Order();
-order.Address ="deneme",
-order.Description= "bos"
-this.orderService.createOrder(order);
-this.hideSpinner(SpinnerType.BallAtom);
-this.toasterService.message("Sipariş Oluşturuldu!","Sipariş Alınmıştır!",{
-messageType : ToastrMessageType.Info,
-position: ToastrPosition.TopRight,
-});
-this.router.navigate(["/"]);  //ana sayfaya yönlendirir
+    $("#BasketModal").modal("hide");
+this.dialogService.openDialog({
+  componentType: ShoppingCompleteDialogComponent,
+  data: ShoppingCompleteDataState.yes,
+  afterClosed: async ()=> {
+    this.showSpinner(SpinnerType.BallAtom);
+    const order : Create_Order = new Create_Order();
+    order.Address ="deneme",
+    order.Description= "bos"
+    this.orderService.createOrder(order);
+    this.hideSpinner(SpinnerType.BallAtom);
+    this.toasterService.message("Sipariş Oluşturuldu!","Sipariş Alınmıştır!",{
+    messageType : ToastrMessageType.Info,
+    position: ToastrPosition.TopRight,
+    });
+    this.router.navigate(["/"]);  //ana sayfaya yönlendirir
   }
+})
+}
 }
