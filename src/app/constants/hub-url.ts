@@ -1,3 +1,5 @@
 export enum HubUrl {
-    productHub = "https://localhost:7139/products-hub"
+    productHub = "products-hub",
+    orderHub = "orders-hub"
+
 }

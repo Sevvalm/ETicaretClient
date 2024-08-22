@@ -98,8 +98,7 @@ export class BasketService {
 
   async deleteItem (basketItemId: string){
     const observable : Observable<any> = this.httpClientService.delete({
-      controller: "baskets",
-      action:"RemoveBasketItem"
+      controller: "baskets"
     },basketItemId).pipe(
       catchError(err => {
         console.error(err);

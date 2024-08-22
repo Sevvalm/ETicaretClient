@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
 import { tick } from '@angular/core/testing';
 import { HubConnection, HubConnectionBuilder, HubConnectionState } from '@microsoft/signalr';
 import { error } from 'console';
@@ -7,6 +7,7 @@ import { error } from 'console';
   providedIn: 'root'
 })
 export class SignalRService {
+constructor(@Inject("baseSingalRUrl") private baseSingalRUrl: string){}
 
   private _connection: HubConnection;
   get connection(): HubConnection{
@@ -14,6 +15,8 @@ export class SignalRService {
   }
 
   start(hubUrl: string){
+    hubUrl = this.baseSingalRUrl + hubUrl ;
+    
     if(!this.connection || this._connection.state==HubConnectionState.Disconnected){
       //hubConnection nesnesi oluşturma
       const builder : HubConnectionBuilder = new HubConnectionBuilder();

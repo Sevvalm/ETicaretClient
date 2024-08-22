@@ -52,8 +52,8 @@ export function tokenGetter() {
   ],
   providers: [
     provideHttpClient(withFetch()), //hata düzeltmesi
-    {
-    'provide': "baseUrl", useValue:"https://localhost:7139/api",multi:true},
+    {'provide': "baseUrl", useValue:"https://localhost:7139/api",multi:true},
+    {'provide': "baseSinaglRUrl", useValue:"https://localhost:7139/", multi:true},
     {
       provide: "SocialAuthServiceConfig",
       useValue: {

@@ -18,6 +18,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
 constructor(spinner:NgxSpinnerService , private toasterService: CustomToastrService,private singalRService: SignalRService){
   super(spinner);
   singalRService.start(HubUrl.productHub);
+  singalRService.start(HubUrl.orderHub);
   
 }
 
@@ -28,6 +29,13 @@ ngOnInit(): void {
       position: ToastrPosition.TopRight
     })
   });
+  this.singalRService.on(ReceiveFunction.OrderAddedMessageReceiveFunction, message => {
+    this.toasterService.message(message,"Yeni Sipariş Oluşturuldu.",{
+      messageType: ToastrMessageType.Info,
+      position: ToastrPosition.TopRight
+    })
+  });
+
 }
 
 }
