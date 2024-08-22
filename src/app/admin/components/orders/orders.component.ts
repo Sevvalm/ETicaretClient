@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { BaseComponent, SpinnerType } from '../../../base/base.component';
+import { ListComponent } from './list/list.component';
 
 @Component({
   selector: 'app-orders',
@@ -14,5 +15,6 @@ export class OrdersComponent extends BaseComponent {
 
  //this.showSpinner(SpinnerType.BallAtom)
  }
+
 }
 

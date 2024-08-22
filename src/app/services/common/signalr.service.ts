@@ -8,11 +8,11 @@ import { retry } from 'rxjs';
   providedIn: 'root'
 })
 export class SignalRService {
-constructor(@Inject("baseSingalRUrl") private baseSingalRUrl: string){}
+constructor(@Inject("baseSingalRUrl") private baseSignalRUrl: string){}
 
 
   start(hubUrl: string){
-    hubUrl = this.baseSingalRUrl + hubUrl ;
+    hubUrl = this.baseSignalRUrl + hubUrl ;
    
       const builder : HubConnectionBuilder = new HubConnectionBuilder();
 
