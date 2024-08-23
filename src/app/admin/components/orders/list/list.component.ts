@@ -10,6 +10,7 @@ import { BaseComponent, SpinnerType } from '../../../../base/base.component';
 import { SelectProductImageDialogComponent } from '../../../../dialogs/select-product-image-dialogs/select-product-image-dialogs.component';
 import { List_Order } from '../../../../contracts/Order/list-order';
 import { OrderService } from '../../../../services/common/models/order.service';
+import { OrderDetailDataState, OrderDetailDialogsComponent } from '../../../../dialogs/order-detail-dialogs/order-detail-dialogs.component';
 
 @Component({
   selector: 'app-list',
@@ -23,7 +24,7 @@ export class ListComponent extends BaseComponent implements OnInit{
   private dialogService: DialogService) {
     super(spinner)
   }
-  displayedColumns: string[] = ['orderCode', 'userName', 'totalPrice', 'createdDate','delete'];
+  displayedColumns: string[] = ['orderCode', 'userName', 'totalPrice', 'createdDate','viewDetail','delete'];
   dataSource: MatTableDataSource<List_Order> = null;
   @ViewChild(MatPaginator) paginator: MatPaginator;
   
@@ -48,5 +49,16 @@ await this.getOrders()
 async ngOnInit() {
   await this.getOrders()
 }
+
+async showDetail(id: string){
+this.dialogService.openDialog({
+  componentType: OrderDetailDialogsComponent,
+  data: id,
+  options: {
+    width: "750px"
+  }
+})
+}
+
 }
 
