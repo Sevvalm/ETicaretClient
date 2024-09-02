@@ -36,9 +36,12 @@ export class OrderService {
       const observable: Observable<SingleOrder> = this.httpClientService.get<SingleOrder>({
         controller: "orders"
       },id)
-      const promiseData = firstValueFrom(observable);
-      promiseData.then(value => successCallBack())
-            .catch(error => errorCallBack(error));
-      return await promiseData;
+      try {
+        const promiseData = await firstValueFrom(observable);
+        successCallBack?.();
+        return promiseData;
+      } catch (error) {
+        errorCallBack?.(error.message);  
+      }
     }
 }

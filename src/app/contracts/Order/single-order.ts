@@ -1,8 +1,8 @@
 export class SingleOrder {
-id: string;
-orderCode: string;
-basketItems: any[];
-address: string;
-description: string;
-createdDate: Date;
+Id: string;
+OrderCode: string;
+BasketItems: any[];
+Address: string;
+Description: string;
+CreatedDate: Date;
 }
